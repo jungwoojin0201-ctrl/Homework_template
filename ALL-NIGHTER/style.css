@@ -1,0 +1,238 @@
+/* =========================================
+   색 설정: 여기 값만 바꾸면 설정 화면 색이 전부 바뀜
+   ========================================= */
+:root {
+  --pink: #d92d8a;      /* 테두리 핑크 */
+  --bg: #ffffff;        /* 배경 흰색 */
+  --text: #222222;      /* 글자색 */
+  --sub-text: #999999;  /* 흐린 글자색 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+}
+
+canvas {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* ---------- 설정 화면 카드 (크기와 위치) ---------- */
+.panel {
+  position: fixed;
+  top: 50%;                          /* 세로 위치 */
+  left: 50%;                         /* 가로 위치 */
+  transform: translate(-50%, -50%);
+  width: 240px;                      /* 카드 너비 */
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px 28px;                /* 카드 안쪽 여백 */
+  background: var(--bg);
+  border: 4px solid var(--pink);     /* 카드 테두리 */
+  border-radius: 12px;               /* 모서리 둥글기 */
+  animation: panel-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panel-up {
+  from {
+    transform: translate(-50%, calc(-50% + 100vh));
+  }
+  to {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 28px;
+  text-align: center;
+}
+
+.panel .sub {
+  margin: 6px 0 26px;
+  color: var(--sub-text);
+  font-size: 14px;
+  text-align: center;
+}
+
+.label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- 입력칸 ---------- */
+.panel input,
+.panel select {
+  width: 100%;
+  padding: 11px 12px;                /* 입력칸 높이 */
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--pink);
+  border-radius: 0px;
+  outline: none;
+}
+
+.panel input:focus,
+.panel select:focus {
+  border-width: 2.5px;
+}
+
+.names input {
+  margin-bottom: 8px;
+}
+
+.unit {
+  flex-shrink: 0;
+  color: var(--sub-text);
+}
+
+.error {
+  min-height: 18px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--pink);
+}
+
+/* ---------- 시작하기 버튼 ---------- */
+.panel button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--pink);
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+.panel button:hover {
+  background: #fff0f6;               /* 마우스 올렸을 때 아주 연한 핑크 */
+}
+
+.panel select {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d92d8a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.mini-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #d92d8a;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: #fff0f6;
+}
+.mini-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #d92d8a;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: #fff0f6;
+}
+.name-input {
+  position: fixed;
+  top: calc(50% + 10px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(70vw, 560px);
+  padding: 8px 0;
+  font-size: 56px;
+  font-weight: 700;
+  font-family: inherit;
+  text-align: center;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0;
+  outline: none;
+  caret-color: #ffffff;
+}
+
+.name-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.hour-btn {
+  position: fixed;
+  top: calc(50% + 10px);
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  font-size: 32px;
+  font-family: inherit;
+  line-height: 1;
+  color: #ffffff;
+  background: transparent;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.hour-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.hour-minus {
+  left: calc(50% - 170px);
+}
+
+.hour-plus {
+  left: calc(50% + 170px);
+}
+body.dark .mini-btn {
+  color: #ebebeb;
+  background: #111111;
+}
+
+body.dark .mini-btn:hover {
+  background: #2a1020;
+}
